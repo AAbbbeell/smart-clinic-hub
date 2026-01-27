@@ -17,8 +17,8 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Call Us",
-    value: "+1 (555) 123-4567",
-    action: "tel:+15551234567",
+    value: "+234 (814) 387-1768",
+    action: "tel:+2348143871768",
     color: "primary",
   },
   {
@@ -31,7 +31,7 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
-    value: "123 Healthcare Ave, Medical City, MC 12345",
+    value: "Ondo State, Nigeria",
     action: "#",
     color: "primary",
   },
@@ -196,7 +196,7 @@ export const ContactSection = () => {
             {/* Quick Actions */}
             <div className="flex gap-3 pt-4">
               <Button className="flex-1" asChild>
-                <a href="tel:+15551234567">
+                <a href="tel:+2348143871768">
                   <Phone className="w-4 h-4 mr-2" />
                   Call Now
                 </a>

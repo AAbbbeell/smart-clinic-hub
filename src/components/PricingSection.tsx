@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 
 const plans = [
   {
@@ -51,6 +52,12 @@ const plans = [
 ];
 
 export const PricingSection = () => {
+  const navigate = useNavigate();
+
+  const handlePayment = (planName: string) => {
+    navigate("/payment", { state: { plan: planName } });
+  };
+
   return (
     <section id="pricing" className="py-20 md:py-28 bg-muted/30">
       <div className="container mx-auto px-4">
@@ -126,6 +133,7 @@ export const PricingSection = () => {
                   plan.popular ? "" : "bg-muted text-foreground hover:bg-muted/80"
                 }`}
                 variant={plan.popular ? "default" : "secondary"}
+                onClick={() => handlePayment(plan.name)}
               >
                 {plan.cta}
               </Button>

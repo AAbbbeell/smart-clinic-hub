@@ -1,8 +1,45 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar, Users, Shield } from "lucide-react";
+import { ArrowRight, Calendar, Users, Shield, Heart, Stethoscope, Pill } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
 
 export const HeroSection = () => {
+  const sliderCards = [
+    {
+      icon: Users,
+      title: "Healthcare Made Simple",
+      description: "Access quality care anytime, anywhere"
+    },
+    {
+      icon: Heart,
+      title: "Preventive Care",
+      description: "Regular health checkups and wellness plans tailored for you"
+    },
+    {
+      icon: Stethoscope,
+      title: "Expert Consultation",
+      description: "Connect with certified doctors for expert medical advice"
+    },
+    {
+      icon: Pill,
+      title: "Prescription Management",
+      description: "Easy access to your prescriptions and medication reminders"
+    },
+    {
+      icon: Users,
+      title: "Community Health",
+      description: "Join outreach programs and health awareness events"
+    },
+  ];
+
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % sliderCards.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
       {/* Background */}
@@ -53,20 +90,6 @@ export const HeroSection = () => {
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-border">
-              {[
-                { value: "10K+", label: "Patients Served" },
-                { value: "50+", label: "Health Experts" },
-                { value: "98%", label: "Satisfaction" },
-              ].map((stat) => (
-                <div key={stat.label} className="text-center lg:text-left">
-                  <div className="text-2xl md:text-3xl font-bold text-primary">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm text-muted-foreground">{stat.label}</div>
-                </div>
-              ))}
-            </div>
           </motion.div>
 
           {/* Hero Image / Illustration */}
@@ -77,54 +100,53 @@ export const HeroSection = () => {
             className="relative hidden lg:block"
           >
             <div className="relative w-full aspect-square max-w-lg mx-auto">
-              {/* Main Card */}
-              <div className="absolute inset-0 bg-card rounded-3xl shadow-card-hover overflow-hidden">
+              {/* Slider Card - Full Width */}
+              <div className="h-full bg-card rounded-3xl shadow-card-hover overflow-hidden relative">
                 <div className="absolute inset-0 bg-hero-gradient opacity-10" />
-                <div className="p-8 h-full flex flex-col justify-center items-center text-center">
-                  <div className="w-24 h-24 rounded-full bg-hero-gradient flex items-center justify-center mb-6">
-                    <Users className="w-12 h-12 text-primary-foreground" />
+                <div className="p-8 h-full flex flex-col justify-between relative z-10">
+                  <motion.div
+                    key={currentSlide}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.5 }}
+                    className="flex-1 flex flex-col justify-center items-center text-center"
+                  >
+                    {(() => {
+                      const card = sliderCards[currentSlide];
+                      const Icon = card.icon;
+                      return (
+                        <>
+                          <div className="w-20 h-20 rounded-full bg-hero-gradient/20 flex items-center justify-center mb-4">
+                            <Icon className="w-10 h-10 text-hero-gradient" />
+                          </div>
+                          <h4 className="text-2xl font-bold text-foreground mb-3">
+                            {card.title}
+                          </h4>
+                          <p className="text-muted-foreground">
+                            {card.description}
+                          </p>
+                        </>
+                      );
+                    })()}
+                  </motion.div>
+
+                  {/* Slider Indicators */}
+                  <div className="flex gap-2 justify-center mt-6">
+                    {sliderCards.map((_, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setCurrentSlide(idx)}
+                        className={`h-2 rounded-full transition-all ${
+                          idx === currentSlide
+                            ? "w-6 bg-hero-gradient"
+                            : "w-2 bg-border"
+                        }`}
+                      />
+                    ))}
                   </div>
-                  <h3 className="text-2xl font-bold text-foreground mb-2">
-                    Healthcare Made Simple
-                  </h3>
-                  <p className="text-muted-foreground">
-                    Access quality care anytime, anywhere
-                  </p>
                 </div>
               </div>
-
-              {/* Floating Cards */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-4 -right-4 bg-card p-4 rounded-xl shadow-card"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center">
-                    <Calendar className="w-5 h-5 text-secondary" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-foreground">Easy Booking</div>
-                    <div className="text-xs text-muted-foreground">24/7 Available</div>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-4 -left-4 bg-card p-4 rounded-xl shadow-card"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-foreground">Trusted Care</div>
-                    <div className="text-xs text-muted-foreground">Certified Doctors</div>
-                  </div>
-                </div>
-              </motion.div>
             </div>
           </motion.div>
         </div>

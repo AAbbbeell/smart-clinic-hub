@@ -94,16 +94,12 @@ export const ServicesSection = () => {
               <div
                 className={`w-14 h-14 rounded-xl flex items-center justify-center mb-5 ${
                   service.color === "primary"
-                    ? "bg-primary/10"
-                    : "bg-secondary/10"
+                    ? "bg-hero-gradient"
+                    : "bg-hero-gradient"
                 }`}
               >
                 <service.icon
-                  className={`w-7 h-7 ${
-                    service.color === "primary"
-                      ? "text-primary"
-                      : "text-secondary"
-                  }`}
+                  className="w-7 h-7 text-primary-foreground"
                 />
               </div>
 

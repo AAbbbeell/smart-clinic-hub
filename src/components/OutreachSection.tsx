@@ -68,8 +68,8 @@ export const OutreachSection = () => {
             Medical Outreach
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Bringing Healthcare to{" "}
-            <span className="text-gradient">Your Community</span>
+            Bringing Healthcare to your{" "}
+            <span className="text-gradient">Community</span>
           </h2>
           <p className="text-muted-foreground text-lg">
             Request a medical outreach for your community, school, workplace, 
