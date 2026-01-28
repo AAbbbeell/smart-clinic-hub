@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { 
   CreditCard, 
@@ -13,7 +13,6 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "react-router-dom";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 type PaymentMethod = "card" | "mobile";
@@ -39,6 +38,11 @@ const Payment = () => {
     mobileNumber: "",
     mobileProvider: "",
   });
+
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,7 +76,6 @@ const Payment = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
       <main>
         <section className="py-20 md:py-28 bg-muted/30">
           <div className="container mx-auto px-4">
