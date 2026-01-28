@@ -29,9 +29,6 @@ export const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-2">
             <a href="#" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-hero-gradient flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">S</span>
-              </div>
               <span className="font-bold text-xl">Smart Clinic Hub</span>
             </a>
             <p className="text-primary-foreground/70 mb-6 max-w-sm">
