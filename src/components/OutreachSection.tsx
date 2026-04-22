@@ -155,7 +155,7 @@ export const OutreachSection = () => {
                 <Input
                   name="phone"
                   type="tel"
-                  placeholder="+1 (555) 000-0000"
+                  placeholder="+1npm run dev (555) 000-0000"
                   value={formData.phone}
                   onChange={handleChange}
                   required
